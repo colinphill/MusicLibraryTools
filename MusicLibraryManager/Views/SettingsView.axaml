@@ -931,6 +931,8 @@
               <TextBlock Classes="muted" Text="{DynamicResource Loc.Settings.RootPolicy.DiscStrategyDescription}" TextWrapping="Wrap" />
               <WrapPanel>
                 <CheckBox Margin="0,0,16,8" Content="{DynamicResource Loc.Settings.RootPolicy.InferLegacySuffixes}" IsChecked="{Binding InferAlbumSuffix, Mode=TwoWay}" />
+                <CheckBox Margin="0,0,16,8" Content="{DynamicResource Loc.Settings.RootPolicy.InferTrackTotals}" IsChecked="{Binding InferTrackTotals, Mode=TwoWay}" />
+                <CheckBox Margin="0,0,16,8" Content="{DynamicResource Loc.Settings.RootPolicy.RebaseDiscTrackNumbers}" IsChecked="{Binding RebaseDiscTrackNumbers, Mode=TwoWay}" />
                 <CheckBox Margin="0,0,16,8" Content="{DynamicResource Loc.Settings.RootPolicy.IdentityUsesAlbumArtist}" IsChecked="{Binding IdentityUsesAlbumArtist, Mode=TwoWay}" />
                 <CheckBox Margin="0,0,16,8" Content="{DynamicResource Loc.Settings.RootPolicy.IdentityStripsFormat}" IsChecked="{Binding IdentityStripsFormatSuffixes, Mode=TwoWay}" />
                 <CheckBox Margin="0,0,16,8" Content="{DynamicResource Loc.Settings.RootPolicy.IdentityStripsDisc}" IsChecked="{Binding IdentityStripsDiscSuffixes, Mode=TwoWay}" />

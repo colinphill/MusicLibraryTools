@@ -19,7 +19,7 @@ public sealed class EditorialReviewManifestTests
                 fixture.InvariantApprovedValues,
                 requireComplete: false);
 
-        Assert.Equal(3_664, manifest.Records.Count);
+        Assert.Equal(3_666, manifest.Records.Count);
         Assert.Equal(
             0,
             Count(
@@ -36,7 +36,7 @@ public sealed class EditorialReviewManifestTests
                 manifest,
                 EditorialReviewStatus.GlossaryReviewed));
         Assert.Equal(
-            3_302,
+            3_304,
             Count(
                 manifest,
                 EditorialReviewStatus.EditorialReviewed));
@@ -543,7 +543,7 @@ public sealed class EditorialReviewManifestTests
                     seed.Date);
 
             Assert.Equal(
-                3_302,
+                3_304,
                 Count(
                     refreshed,
                     EditorialReviewStatus.EditorialReviewed));

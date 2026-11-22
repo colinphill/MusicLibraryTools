@@ -131,6 +131,13 @@ namespace MusicLibraryTools
         /// When false, a positive source total is preserved and inference only fills gaps.
         /// </summary>
         public bool InferTrackTotals { get; init; }
+
+        /// <summary>
+        /// On a multi-disc album, renumber each disc so its lowest tagged track becomes track 1
+        /// (disc 2 tagged 13–24 projects as 1–12). Track number 0 counts as a tagged track.
+        /// When false, tagged track numbers are kept as they are.
+        /// </summary>
+        public bool RebaseDiscTrackNumbers { get; init; }
     }
 
     /// <summary>Controls exact album grouping without collapsing edition qualifiers.</summary>
@@ -446,7 +453,7 @@ namespace MusicLibraryTools
                         LibraryPathCollisionPolicy.Suffix, true, "_", false, true, true),
                     new(LibraryDiscStrategy.AlbumSuffix, LibraryTrackTotalScope.PerDisc,
                         true)
-                    { InferTrackTotals = true },
+                    { InferTrackTotals = true, RebaseDiscTrackNumbers = true },
                     LegacyHealth(),
                     new(44_101, 17),
                     new(true, LibrarySourceDisposition.Quarantine, false, LegacyRecipes()),
@@ -813,6 +820,9 @@ namespace MusicLibraryTools
                     discElement, "InferAlbumSuffix", fallback.Disc.InferAlbumSuffix),
                 InferTrackTotals = ParseBoolean(
                     discElement, "InferTrackTotals", fallback.Disc.InferTrackTotals),
+                RebaseDiscTrackNumbers = ParseBoolean(
+                    discElement, "RebaseDiscTrackNumbers",
+                    fallback.Disc.RebaseDiscTrackNumbers),
             };
 
             XElement? identityElement = element.Element("AlbumIdentity");
@@ -959,7 +969,9 @@ namespace MusicLibraryTools
                     new XAttribute("Strategy", profile.Disc.Strategy),
                     new XAttribute("TrackTotalScope", profile.Disc.TrackTotalScope),
                     new XAttribute("InferAlbumSuffix", profile.Disc.InferAlbumSuffix),
-                    new XAttribute("InferTrackTotals", profile.Disc.InferTrackTotals)),
+                    new XAttribute("InferTrackTotals", profile.Disc.InferTrackTotals),
+                    new XAttribute("RebaseDiscTrackNumbers",
+                        profile.Disc.RebaseDiscTrackNumbers)),
                 new XElement("AlbumIdentity",
                     new XAttribute("UseAlbumArtist", profile.AlbumIdentity.UseAlbumArtist),
                     new XAttribute("StripFormatSuffixes",
@@ -2080,6 +2092,7 @@ namespace MusicLibraryTools
                     .Append(profile.Disc.TrackTotalScope).Append('|')
                     .Append(profile.Disc.InferAlbumSuffix).Append('|')
                     .Append(profile.Disc.InferTrackTotals).Append('|')
+                    .Append(profile.Disc.RebaseDiscTrackNumbers).Append('|')
                     .Append(profile.AlbumIdentity.UseAlbumArtist).Append('|')
                     .Append(profile.AlbumIdentity.StripFormatSuffixes).Append('|')
                     .Append(profile.AlbumIdentity.StripDiscSuffixes).Append('|')

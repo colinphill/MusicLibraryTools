@@ -2959,6 +2959,8 @@ public sealed class PresentationTests
             Assert.Equal(3_200, viewModel.OversizedArtworkDimensionThreshold);
             Assert.Equal(220, viewModel.AdvancedProfile!.ComponentLengthLimit);
             Assert.Equal(180, viewModel.AdvancedProfile.DiscAlbumLengthLimit);
+            Assert.True(viewModel.AdvancedProfile.InferTrackTotals);
+            Assert.True(viewModel.AdvancedProfile.RebaseDiscTrackNumbers);
             Assert.True(viewModel.DeleteSourcesAfterIngest);
             Assert.True(viewModel.RemoveNonMusicAfterIngest);
             Assert.True(viewModel.DeleteStaleCrossSyncFiles);
@@ -2987,6 +2989,8 @@ public sealed class PresentationTests
             viewModel.AdvancedProfile.ComponentLengthLimit = 180;
             viewModel.AdvancedProfile.DiscAlbumLengthLimit = 170;
             viewModel.AdvancedProfile.IdentityStripsFormatSuffixes = false;
+            viewModel.AdvancedProfile.InferTrackTotals = false;
+            viewModel.AdvancedProfile.RebaseDiscTrackNumbers = false;
             viewModel.AdvancedProfile.PreserveReplayGain = false;
             viewModel.AdvancedProfile.HealthRules.Single(rule =>
                 rule.Id == LibraryHealthRuleIds.LossyFile).Enabled = false;
@@ -3043,6 +3047,8 @@ public sealed class PresentationTests
             Assert.True(saved.ActiveProfile.Naming.UseItunesCanonicalNaming);
             Assert.Equal(180, saved.ActiveProfile.Naming.ComponentLengthLimit);
             Assert.Equal(170, saved.ActiveProfile.Naming.DiscAlbumLengthLimit);
+            Assert.False(saved.ActiveProfile.Disc.InferTrackTotals);
+            Assert.False(saved.ActiveProfile.Disc.RebaseDiscTrackNumbers);
             Assert.Equal(180, saved.LengthLimit);
             Assert.Equal(170, saved.DiscNumLengthLimit);
             Assert.Equal("aac-advanced", saved.AacEncoder);

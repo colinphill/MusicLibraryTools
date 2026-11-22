@@ -409,28 +409,26 @@ public sealed class IngestMusicService : IIngestMusicService
             .ToDictionary(item => item.slot, item => item.Number);
         int albumTotal = flattened.Count;
 
+        bool rebaseDiscs = profile.Disc.RebaseDiscTrackNumbers;
         foreach (IGrouping<int, ScannedTrack> discGroup in sourceTracks.GroupBy(
                      track => track.DiscNumber ?? 1))
         {
             int[] numberedTracks = discGroup.Where(track => track.HadTrackNumber)
                 .Select(track => track.TrackNumber)
-                .Where(number =>
-                    profile.Preset == LibraryProfilePreset.LegacyMusicLibraryTools ||
-                    number > 0)
+                .Where(number => rebaseDiscs || number > 0)
                 .ToArray();
-            int legacyOffset = profile.Preset == LibraryProfilePreset.LegacyMusicLibraryTools &&
-                               multiDisc && numberedTracks.Length > 0
+            int discOffset = rebaseDiscs && multiDisc && numberedTracks.Length > 0
                 ? numberedTracks.Min() - 1
                 : 0;
             int inferredDiscTotal = numberedTracks.Length == 0
                 ? 0
-                : numberedTracks.Max() - legacyOffset;
+                : numberedTracks.Max() - discOffset;
             foreach (ScannedTrack track in discGroup)
             {
                 int projectedTrack = profile.Disc.Strategy == LibraryDiscStrategy.FlattenContinuous
                     ? flattened[(discGroup.Key, track.TrackNumber,
                         track.HadTrackNumber ? "" : track.Path)]
-                    : track.HadTrackNumber ? track.TrackNumber - legacyOffset : 0;
+                    : track.HadTrackNumber ? track.TrackNumber - discOffset : 0;
                 int projectedTotal = profile.Disc.TrackTotalScope == LibraryTrackTotalScope.Album
                     ? albumTotal
                     : profile.Disc.InferTrackTotals
@@ -549,24 +547,25 @@ public sealed class IngestMusicService : IIngestMusicService
             .ToDictionary(item => item.slot, item => item.Number);
         IngestTrackPlan[] discTracks = albumTracks.Where(track =>
             DiscSlot(track) == discNumber).ToArray();
+        bool rebaseDiscs = profile.Disc.RebaseDiscTrackNumbers;
         int[] numberedTracks = discTracks
             .Where(HadOriginalTrack)
             .Select(OriginalTrack)
-            .Where(number => legacy || number > 0)
+            .Where(number => rebaseDiscs || number > 0)
             .ToArray();
-        int legacyOffset = legacy && multiDisc && numberedTracks.Length > 0
+        int discOffset = rebaseDiscs && multiDisc && numberedTracks.Length > 0
             ? numberedTracks.Min() - 1
             : 0;
         int inferredDiscTrackTotal = numberedTracks.Length == 0
             ? 0
-            : numberedTracks.Max() - legacyOffset;
+            : numberedTracks.Max() - discOffset;
         bool hadOriginalTrack = HadOriginalTrack(selected);
         int originalTrack = OriginalTrack(selected);
         bool flatten = profile.Disc.Strategy == LibraryDiscStrategy.FlattenContinuous;
         int projectedTrack = flatten
             ? flattened[(discNumber, originalTrack,
                 hadOriginalTrack ? "" : selected.SourcePath)]
-            : hadOriginalTrack ? originalTrack - legacyOffset : 0;
+            : hadOriginalTrack ? originalTrack - discOffset : 0;
         int projectedTotal = profile.Disc.TrackTotalScope == LibraryTrackTotalScope.Album
             ? flattened.Count
             : profile.Disc.InferTrackTotals

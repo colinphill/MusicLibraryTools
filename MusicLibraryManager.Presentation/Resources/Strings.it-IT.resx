@@ -6432,4 +6432,6 @@
   <data name="Settings.LibraryRoots.EverythingHttpRoot" xml:space="preserve"><value>Percorso radice nell’indice del server (facoltativo)</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpUsername" xml:space="preserve"><value>Nome utente HTTP (facoltativo)</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpPasswordVariable" xml:space="preserve"><value>Variabile d’ambiente della password (facoltativa)</value></data>
+  <data name="Settings.RootPolicy.InferTrackTotals" xml:space="preserve"><value>Ricalcola il totale delle tracce per disco</value></data>
+  <data name="Settings.RootPolicy.RebaseDiscTrackNumbers" xml:space="preserve"><value>Rinumera ogni disco dalla traccia 1</value></data>
 </root>

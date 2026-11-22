@@ -6432,4 +6432,6 @@
   <data name="Settings.LibraryRoots.EverythingHttpRoot" xml:space="preserve"><value>서버 색인의 루트 경로(선택 사항)</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpUsername" xml:space="preserve"><value>HTTP 사용자 이름(선택 사항)</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpPasswordVariable" xml:space="preserve"><value>비밀번호 환경 변수(선택 사항)</value></data>
+  <data name="Settings.RootPolicy.InferTrackTotals" xml:space="preserve"><value>디스크별 트랙 총수 다시 계산</value></data>
+  <data name="Settings.RootPolicy.RebaseDiscTrackNumbers" xml:space="preserve"><value>각 디스크의 트랙 번호를 1부터 다시 매기기</value></data>
 </root>

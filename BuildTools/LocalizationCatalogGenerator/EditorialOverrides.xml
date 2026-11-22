@@ -36358,4 +36358,26 @@
     <translation culture="zh-CN">密码环境变量（可选）</translation>
     <translation culture="zh-TW">密碼環境變數（選用）</translation>
   </entry>
+  <entry key="Settings.RootPolicy.InferTrackTotals">
+    <translation culture="de-DE">Titelgesamtzahl pro Disc neu zählen</translation>
+    <translation culture="es-ES">Recalcular el total de pistas por disco</translation>
+    <translation culture="fr-FR">Recompter le nombre total de pistes par disque</translation>
+    <translation culture="it-IT">Ricalcola il totale delle tracce per disco</translation>
+    <translation culture="pt-BR">Recalcular o total de faixas por disco</translation>
+    <translation culture="ja-JP">ディスクごとにトラック総数を数え直す</translation>
+    <translation culture="ko-KR">디스크별 트랙 총수 다시 계산</translation>
+    <translation culture="zh-CN">按光盘重新计算音轨总数</translation>
+    <translation culture="zh-TW">依光碟重新計算曲目總數</translation>
+  </entry>
+  <entry key="Settings.RootPolicy.RebaseDiscTrackNumbers">
+    <translation culture="de-DE">Jede Disc ab Titel 1 neu nummerieren</translation>
+    <translation culture="es-ES">Renumerar cada disco desde la pista 1</translation>
+    <translation culture="fr-FR">Renuméroter chaque disque à partir de la piste 1</translation>
+    <translation culture="it-IT">Rinumera ogni disco dalla traccia 1</translation>
+    <translation culture="pt-BR">Renumerar cada disco a partir da faixa 1</translation>
+    <translation culture="ja-JP">各ディスクのトラック番号を 1 から振り直す</translation>
+    <translation culture="ko-KR">각 디스크의 트랙 번호를 1부터 다시 매기기</translation>
+    <translation culture="zh-CN">每张光盘从音轨 1 重新编号</translation>
+    <translation culture="zh-TW">每張光碟從曲目 1 重新編號</translation>
+  </entry>
 </editorial-overrides>

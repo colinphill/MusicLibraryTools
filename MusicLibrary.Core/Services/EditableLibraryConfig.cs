@@ -1353,7 +1353,7 @@ public sealed class EditableLibraryConfig
             ("Naming", "ExportProfile") => ["LibraryProfileId", "PreserveSourceLayout",
                 "FolderTemplate", "FileNameTemplate", "CollisionPolicy"],
             ("Disc", _) => ["Strategy", "TrackTotalScope", "InferAlbumSuffix", "InferTrackTotals",
-                "PreserveDiscTags"],
+                "RebaseDiscTrackNumbers", "PreserveDiscTags"],
             ("AlbumIdentity", _) => ["UseAlbumArtist", "StripFormatSuffixes",
                 "StripDiscSuffixes", "IncludeReleaseYear"],
             ("Metadata", _) => ["PreserveReplayGain", "PreserveMusicBrainzIdentifiers",

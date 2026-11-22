@@ -6432,4 +6432,6 @@
   <data name="Settings.LibraryRoots.EverythingHttpRoot" xml:space="preserve"><value>サーバーのインデックス内のルートパス（任意）</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpUsername" xml:space="preserve"><value>HTTP ユーザー名（任意）</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpPasswordVariable" xml:space="preserve"><value>パスワードの環境変数（任意）</value></data>
+  <data name="Settings.RootPolicy.InferTrackTotals" xml:space="preserve"><value>ディスクごとにトラック総数を数え直す</value></data>
+  <data name="Settings.RootPolicy.RebaseDiscTrackNumbers" xml:space="preserve"><value>各ディスクのトラック番号を 1 から振り直す</value></data>
 </root>

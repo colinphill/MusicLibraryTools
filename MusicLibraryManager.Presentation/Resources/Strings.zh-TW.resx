@@ -6432,4 +6432,6 @@
   <data name="Settings.LibraryRoots.EverythingHttpRoot" xml:space="preserve"><value>伺服器索引中的根路徑（選用）</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpUsername" xml:space="preserve"><value>HTTP 使用者名稱（選用）</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpPasswordVariable" xml:space="preserve"><value>密碼環境變數（選用）</value></data>
+  <data name="Settings.RootPolicy.InferTrackTotals" xml:space="preserve"><value>依光碟重新計算曲目總數</value></data>
+  <data name="Settings.RootPolicy.RebaseDiscTrackNumbers" xml:space="preserve"><value>每張光碟從曲目 1 重新編號</value></data>
 </root>

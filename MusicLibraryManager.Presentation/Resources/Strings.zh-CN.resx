@@ -6432,4 +6432,6 @@
   <data name="Settings.LibraryRoots.EverythingHttpRoot" xml:space="preserve"><value>服务器索引中的根路径（可选）</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpUsername" xml:space="preserve"><value>HTTP 用户名（可选）</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpPasswordVariable" xml:space="preserve"><value>密码环境变量（可选）</value></data>
+  <data name="Settings.RootPolicy.InferTrackTotals" xml:space="preserve"><value>按光盘重新计算音轨总数</value></data>
+  <data name="Settings.RootPolicy.RebaseDiscTrackNumbers" xml:space="preserve"><value>每张光盘从音轨 1 重新编号</value></data>
 </root>

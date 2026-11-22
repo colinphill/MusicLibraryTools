@@ -3893,6 +3893,8 @@ public partial class LibraryProfileEditorRow : ObservableObject
     [ObservableProperty] private LibraryDiscStrategy _discStrategy;
     [ObservableProperty] private LibraryTrackTotalScope _trackTotalScope;
     [ObservableProperty] private bool _inferAlbumSuffix;
+    [ObservableProperty] private bool _inferTrackTotals;
+    [ObservableProperty] private bool _rebaseDiscTrackNumbers;
     [ObservableProperty] private bool _identityUsesAlbumArtist;
     [ObservableProperty] private bool _identityStripsFormatSuffixes;
     [ObservableProperty] private bool _identityStripsDiscSuffixes;
@@ -3941,6 +3943,8 @@ public partial class LibraryProfileEditorRow : ObservableObject
             DiscStrategy = profile.Disc.Strategy,
             TrackTotalScope = profile.Disc.TrackTotalScope,
             InferAlbumSuffix = profile.Disc.InferAlbumSuffix,
+            InferTrackTotals = profile.Disc.InferTrackTotals,
+            RebaseDiscTrackNumbers = profile.Disc.RebaseDiscTrackNumbers,
             IdentityUsesAlbumArtist = profile.AlbumIdentity.UseAlbumArtist,
             IdentityStripsFormatSuffixes = profile.AlbumIdentity.StripFormatSuffixes,
             IdentityStripsDiscSuffixes = profile.AlbumIdentity.StripDiscSuffixes,
@@ -4006,6 +4010,8 @@ public partial class LibraryProfileEditorRow : ObservableObject
             Strategy = DiscStrategy,
             TrackTotalScope = TrackTotalScope,
             InferAlbumSuffix = InferAlbumSuffix,
+            InferTrackTotals = InferTrackTotals,
+            RebaseDiscTrackNumbers = RebaseDiscTrackNumbers,
         },
         AlbumIdentity = Source.AlbumIdentity with
         {

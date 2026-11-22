@@ -6432,4 +6432,6 @@
   <data name="Settings.LibraryRoots.EverythingHttpRoot" xml:space="preserve"><value>Root path in the server index (optional)</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpUsername" xml:space="preserve"><value>HTTP username (optional)</value></data>
   <data name="Settings.LibraryRoots.EverythingHttpPasswordVariable" xml:space="preserve"><value>Password environment variable (optional)</value></data>
+  <data name="Settings.RootPolicy.InferTrackTotals" xml:space="preserve"><value>Recount track totals per disc</value></data>
+  <data name="Settings.RootPolicy.RebaseDiscTrackNumbers" xml:space="preserve"><value>Renumber each disc from track 1</value></data>
 </root>

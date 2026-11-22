@@ -181,6 +181,39 @@ public class IngestMusicTests
             Assert.Equal(expectedTotal, output.Metadata.TrackTotal));
     }
 
+    [Theory]
+    [InlineData(false, new[] { 1, 2, 3, 4 }, new[] { 2, 2, 4, 4 })]
+    [InlineData(true, new[] { 1, 2, 1, 2 }, new[] { 2, 2, 2, 2 })]
+    public async Task RecipeOutputsRebaseContinuousDiscNumberingOnlyWhenThePolicyAsks(
+        bool rebaseDiscTrackNumbers, int[] expectedTracks, int[] expectedTotals)
+    {
+        // A Custom (non-legacy) destination profile must get disc renumbering from its disc
+        // policy, not from the Legacy preset tag. Disc 2 continues disc 1's numbering here.
+        using var tree = new TempTree();
+        foreach (var item in new[] { ("d1t1", 1, 1), ("d1t2", 2, 1), ("d2t3", 3, 2), ("d2t4", 4, 2) })
+        {
+            string path = tree.FileFromFixture("incoming", item.Item1 + ".flac", "sample.flac");
+            WriteTags(path, "Album", item.Item1, item.Item2, item.Item3);
+            WriteTrackTotal(path, 4);
+        }
+        string configPath = CreateCustomDiscPolicyLibrary(
+            tree, inferTrackTotals: true, rebaseDiscTrackNumbers);
+
+        IngestPlan plan = await new IngestMusicService(new FakeFfmpeg())
+            .PreviewAsync(new(tree.Path("incoming"), configPath));
+
+        Assert.Empty(plan.Conflicts);
+        IngestOutputPlan[] outputs = Assert.Single(plan.Albums).Outputs
+            .OrderBy(output => output.Metadata.OriginalDiscNumber)
+            .ThenBy(output => output.Metadata.OriginalTrackNumber)
+            .ToArray();
+        Assert.Equal(expectedTracks, outputs.Select(output => output.Metadata.TrackNumber));
+        Assert.Equal(expectedTotals, outputs.Select(output => output.Metadata.TrackTotal));
+        Assert.Equal(
+            ["Album (Disc 1)", "Album (Disc 1)", "Album (Disc 2)", "Album (Disc 2)"],
+            outputs.Select(output => output.Metadata.Album));
+    }
+
     [Fact]
     public async Task Preview_GroupsPartiallyTaggedCompilationIntoOneAlbum()
     {
@@ -1440,14 +1473,20 @@ public class IngestMusicTests
         return (configPath, destination);
     }
 
-    private static string CreateCustomDiscPolicyLibrary(TempTree tree, bool inferTrackTotals)
+    private static string CreateCustomDiscPolicyLibrary(
+        TempTree tree,
+        bool inferTrackTotals,
+        bool rebaseDiscTrackNumbers = false)
     {
         var editable = EditableLibraryConfig.CreateNew();
         LibraryProfile profile = LibraryProfilePresets.Create(
             LibraryProfilePreset.Custom, "custom-disc-ingest", "Custom disc ingest") with
         {
             Disc = new(LibraryDiscStrategy.AlbumSuffix, LibraryTrackTotalScope.PerDisc, true)
-            { InferTrackTotals = inferTrackTotals },
+            {
+                InferTrackTotals = inferTrackTotals,
+                RebaseDiscTrackNumbers = rebaseDiscTrackNumbers,
+            },
         };
         var root = new IndexTargetEntry
         {
