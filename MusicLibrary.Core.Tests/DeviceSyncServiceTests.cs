@@ -13,7 +13,7 @@ public sealed class DeviceSyncServiceTests
         var adapter = new StubSyncerClientAdapter { PlanResult = SuccessPlan(removals: 1) };
         var service = new DeviceSyncService(adapter);
 
-        var request = new DeviceSyncRequest(source.Path, "music",
+        var request = new DeviceSyncRequest(source.Path, "[sdcard]/Music",
             DeviceSerial: "phone", Exclusions: ["**/*.tmp"], MaxRemovals: 1);
         DeviceSyncPlan plan = await service.PreviewAsync(request,
             ct: TestContext.Current.CancellationToken);
@@ -38,7 +38,7 @@ public sealed class DeviceSyncServiceTests
             PlanResult = SuccessPlan(removals: 3),
         });
 
-        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "music", MaxRemovals: 2),
+        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "[sdcard]/Music", MaxRemovals: 2),
             ct: TestContext.Current.CancellationToken);
 
         Assert.False(plan.CanApply);
@@ -56,10 +56,10 @@ public sealed class DeviceSyncServiceTests
         });
 
         DeviceSyncPlan unlimited = await service.PreviewAsync(
-            new(source.Path, "music", MaxRemovals: null),
+            new(source.Path, "[sdcard]/Music", MaxRemovals: null),
             ct: TestContext.Current.CancellationToken);
         DeviceSyncPlan noneAllowed = await service.PreviewAsync(
-            new(source.Path, "music", MaxRemovals: 0),
+            new(source.Path, "[sdcard]/Music", MaxRemovals: 0),
             ct: TestContext.Current.CancellationToken);
 
         Assert.True(unlimited.CanApply);
@@ -79,7 +79,7 @@ public sealed class DeviceSyncServiceTests
             ApplyResult = new(0, 1, 2, 123, "run-1", "phone", "abc123"),
         };
         var service = new DeviceSyncService(adapter);
-        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "music", MaxRemovals: 1),
+        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "[sdcard]/Music", MaxRemovals: 1),
             ct: TestContext.Current.CancellationToken);
 
         DeviceSyncResult result = await service.ApplyAsync(plan,
@@ -102,7 +102,7 @@ public sealed class DeviceSyncServiceTests
             ApplyError = new InvalidOperationException("destination changed after the plan was saved"),
         };
         var service = new DeviceSyncService(adapter);
-        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "music"),
+        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "[sdcard]/Music"),
             ct: TestContext.Current.CancellationToken);
 
         InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() =>
@@ -121,7 +121,7 @@ public sealed class DeviceSyncServiceTests
             ApplyResult = new(0, 1, 0, 123, "run-1", "phone", "different"),
         };
         var service = new DeviceSyncService(adapter);
-        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "music"),
+        DeviceSyncPlan plan = await service.PreviewAsync(new(source.Path, "[sdcard]/Music"),
             ct: TestContext.Current.CancellationToken);
 
         InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() =>
@@ -160,7 +160,7 @@ public sealed class DeviceSyncServiceTests
         var service = new DeviceSyncService(adapter);
 
         InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            service.RestoreAsync(new("music", "run-1"),
+            service.RestoreAsync(new("[sdcard]/Music", "run-1"),
                 ct: TestContext.Current.CancellationToken));
 
         Assert.Contains("already been restored", error.Message);
@@ -171,16 +171,16 @@ public sealed class DeviceSyncServiceTests
     {
         var adapter = new StubSyncerClientAdapter
         {
-            InitializationResult = new("music", "phone", true, "Initialized music on phone"),
+            InitializationResult = new("[sdcard]/Music", "phone", true, "Initialized [sdcard]/Music on phone"),
         };
         var service = new DeviceSyncService(adapter);
         var request = new DeviceSyncInitializationRequest(
-            "music", "phone", "C:\\adb.exe", Adopt: true);
+            "[sdcard]/Music", "phone", "C:\\adb.exe", Adopt: true);
 
         DeviceSyncInitializationResult result = await service.InitializeAsync(request,
             ct: TestContext.Current.CancellationToken);
 
-        Assert.Equal("Initialized music on phone", result.Message);
+        Assert.Equal("Initialized [sdcard]/Music on phone", result.Message);
         Assert.True(result.Adopted);
         Assert.Equal(request, adapter.InitializationInvocations.Single());
     }
@@ -221,9 +221,9 @@ public sealed class DeviceSyncServiceTests
         public ManagedSyncerApplyResult ApplyResult { get; init; } =
             new(0, 1, 0, 123, "run-1", "phone", "abc123");
         public DeviceSyncInitializationResult InitializationResult { get; init; } =
-            new("music", "phone", false, "Initialized music on phone");
+            new("[sdcard]/Music", "phone", false, "Initialized [sdcard]/Music on phone");
         public DeviceSyncRestoreResult RestoreResult { get; init; } =
-            new("music", "run-1", "phone");
+            new("[sdcard]/Music", "run-1", "phone");
         public Exception? ApplyError { get; init; }
         public Exception? InitializationError { get; init; }
         public Exception? RestoreError { get; init; }

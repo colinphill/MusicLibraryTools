@@ -527,7 +527,7 @@
     <value>Android デバイスを検出中</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>「music」エイリアスは、リムーバブル SD ストレージのみを選択します。内部共有ストレージには /sdcard/Music を使用してください。</value>
+    <value>SD カード上のフォルダーを使用するには、[sdcard]/Music のようにパスを [sdcard] で始めます。複数のカードがマウントされている場合は [sdcard1]、[sdcard2] などを使用します。内部共有ストレージには /sdcard/Music を使用してください。</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>除外するパスパターン (glob 構文、1 行に 1 つ)</value>

@@ -91,7 +91,7 @@ EditorialReviewed=3,304
 ```
 
 `FocusedEditorialReviewEvidence.v1.xml` is now an intentionally empty,
-digest-bound rebase seed. The manifest retains 832 non-stale records from the
+digest-bound rebase seed. The manifest retains 831 non-stale records from the
 earlier focused review set, while the 45 resources added or revised in the
 final copy pass are bound to the
 `gui-usability-final-copy-2026-07-26` approval packet. Later digest-bound

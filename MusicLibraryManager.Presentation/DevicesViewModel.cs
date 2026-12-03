@@ -308,7 +308,7 @@ public partial class DevicesViewModel : ViewModelBase
     private string? _recoveryDeviceId;
 
     [ObservableProperty] private string _sourcePath = "";
-    [ObservableProperty] private string _destinationPath = "music";
+    [ObservableProperty] private string _destinationPath = "";
     [ObservableProperty] private string _deviceSerial = "";
     [ObservableProperty] private string _adbPath = "";
     [ObservableProperty] private string _exclusions = "";
@@ -1074,7 +1074,7 @@ public partial class DevicesViewModel : ViewModelBase
                 _settings.GetLibraryPreference(ProfilePreference) ?? "null");
             if (profile is null) return;
             SourcePath = profile.SourcePath ?? "";
-            DestinationPath = string.IsNullOrWhiteSpace(profile.DestinationPath) ? "music" : profile.DestinationPath;
+            DestinationPath = profile.DestinationPath ?? "";
             DeviceSerial = profile.DeviceSerial ?? "";
             AdbPath = profile.AdbPath ?? "";
             Exclusions = profile.Exclusions ?? "";
@@ -1137,7 +1137,7 @@ public partial class DevicesViewModel : ViewModelBase
     private void ResetProfile()
     {
         SourcePath = "";
-        DestinationPath = "music";
+        DestinationPath = "";
         DeviceSerial = "";
         AdbPath = "";
         Exclusions = "";
@@ -1166,14 +1166,12 @@ public partial class DevicesViewModel : ViewModelBase
         if (_deviceDirectories.TryGetValue(key, out DeviceDirectories? directories))
         {
             SourcePath = directories.SourcePath ?? "";
-            DestinationPath = string.IsNullOrWhiteSpace(directories.DestinationPath)
-                ? "music"
-                : directories.DestinationPath;
+            DestinationPath = directories.DestinationPath ?? "";
         }
         else
         {
             SourcePath = "";
-            DestinationPath = "music";
+            DestinationPath = "";
         }
     }
 

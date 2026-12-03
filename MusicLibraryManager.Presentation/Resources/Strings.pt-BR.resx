@@ -527,7 +527,7 @@
     <value>Detectando dispositivos Android</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>O alias “music” seleciona somente o armazenamento removível do cartão SD. Use /sdcard/Music para o armazenamento interno compartilhado.</value>
+    <value>Para usar uma pasta em um cartão SD, comece o caminho com [sdcard], como em [sdcard]/Music, ou com [sdcard1], [sdcard2] e assim por diante quando houver vários cartões montados. Use /sdcard/Music para o armazenamento interno compartilhado.</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>Padrões de caminho excluídos (sintaxe glob, um por linha)</value>

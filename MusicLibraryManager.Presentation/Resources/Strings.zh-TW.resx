@@ -527,7 +527,7 @@
     <value>正在探索 Android 裝置</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>「music」別名僅選取卸除式 SD 儲存空間。內部共用儲存空間請使用 /sdcard/Music。</value>
+    <value>若要使用 SD 卡上的資料夾，請以 [sdcard] 開頭，例如 [sdcard]/Music；掛接多張卡片時，請使用 [sdcard1]、[sdcard2] 等。內部共用儲存空間請使用 /sdcard/Music。</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>排除的路徑模式（glob 語法，每行一個）</value>

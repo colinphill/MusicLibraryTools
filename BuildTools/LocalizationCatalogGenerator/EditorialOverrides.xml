@@ -496,15 +496,15 @@
     <translation culture="zh-TW">正在探索 Android 裝置</translation>
   </entry>
   <entry key="Devices.DestinationAliasDescription">
-    <translation culture="de-DE">Der Alias „music“ wählt nur Wechselspeicher auf der SD-Karte. Verwenden Sie /sdcard/Music für den internen freigegebenen Speicher.</translation>
-    <translation culture="es-ES">El alias «music» selecciona solo el almacenamiento extraíble de la tarjeta SD. Usa /sdcard/Music para el almacenamiento interno compartido.</translation>
-    <translation culture="fr-FR">L’alias « music » sélectionne uniquement le stockage amovible de la carte SD. Utilisez /sdcard/Music pour le stockage interne partagé.</translation>
-    <translation culture="it-IT">L’alias “music” seleziona solo la memoria rimovibile della scheda SD. Usa /sdcard/Music per la memoria interna condivisa.</translation>
-    <translation culture="pt-BR">O alias “music” seleciona somente o armazenamento removível do cartão SD. Use /sdcard/Music para o armazenamento interno compartilhado.</translation>
-    <translation culture="ja-JP">「music」エイリアスは、リムーバブル SD ストレージのみを選択します。内部共有ストレージには /sdcard/Music を使用してください。</translation>
-    <translation culture="ko-KR">“music” 별칭은 이동식 SD 저장소만 선택합니다. 내부 공유 저장소에는 /sdcard/Music 경로를 사용하세요.</translation>
-    <translation culture="zh-CN">“music”别名仅选择可移动 SD 存储。内部共享存储请使用 /sdcard/Music。</translation>
-    <translation culture="zh-TW">「music」別名僅選取卸除式 SD 儲存空間。內部共用儲存空間請使用 /sdcard/Music。</translation>
+    <translation culture="de-DE">Um einen Ordner auf einer SD-Karte zu verwenden, beginnen Sie den Pfad mit [sdcard], etwa [sdcard]/Music, oder mit [sdcard1], [sdcard2] usw., wenn mehrere Karten eingebunden sind. Verwenden Sie /sdcard/Music für den internen freigegebenen Speicher.</translation>
+    <translation culture="es-ES">Para usar una carpeta de una tarjeta SD, empieza la ruta con [sdcard], como en [sdcard]/Music, o con [sdcard1], [sdcard2], etc., si hay varias tarjetas montadas. Usa /sdcard/Music para el almacenamiento interno compartido.</translation>
+    <translation culture="fr-FR">Pour utiliser un dossier sur une carte SD, commencez le chemin par [sdcard], par exemple [sdcard]/Music, ou par [sdcard1], [sdcard2], etc. lorsque plusieurs cartes sont montées. Utilisez /sdcard/Music pour le stockage interne partagé.</translation>
+    <translation culture="it-IT">Per usare una cartella su una scheda SD, inizia il percorso con [sdcard], come in [sdcard]/Music, oppure con [sdcard1], [sdcard2] e così via quando sono montate più schede. Usa /sdcard/Music per la memoria interna condivisa.</translation>
+    <translation culture="pt-BR">Para usar uma pasta em um cartão SD, comece o caminho com [sdcard], como em [sdcard]/Music, ou com [sdcard1], [sdcard2] e assim por diante quando houver vários cartões montados. Use /sdcard/Music para o armazenamento interno compartilhado.</translation>
+    <translation culture="ja-JP">SD カード上のフォルダーを使用するには、[sdcard]/Music のようにパスを [sdcard] で始めます。複数のカードがマウントされている場合は [sdcard1]、[sdcard2] などを使用します。内部共有ストレージには /sdcard/Music を使用してください。</translation>
+    <translation culture="ko-KR">SD 카드의 폴더를 사용하려면 [sdcard]/Music과 같이 경로를 [sdcard]로 시작하세요. 카드가 여러 개 마운트된 경우 [sdcard1], [sdcard2] 등을 사용하세요. 내부 공유 저장소에는 /sdcard/Music 경로를 사용하세요.</translation>
+    <translation culture="zh-CN">要使用 SD 卡上的文件夹，请以 [sdcard] 开头，例如 [sdcard]/Music；挂载了多张卡时，请使用 [sdcard1]、[sdcard2] 等。内部共享存储请使用 /sdcard/Music。</translation>
+    <translation culture="zh-TW">若要使用 SD 卡上的資料夾，請以 [sdcard] 開頭，例如 [sdcard]/Music；掛接多張卡片時，請使用 [sdcard1]、[sdcard2] 等。內部共用儲存空間請使用 /sdcard/Music。</translation>
   </entry>
   <entry key="Devices.ExclusionGlobs">
     <translation culture="de-DE">Ausgeschlossene Pfadmuster (glob-Syntax, eines pro Zeile)</translation>

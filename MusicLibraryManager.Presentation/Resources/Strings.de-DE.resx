@@ -527,7 +527,7 @@
     <value>Android-Geräte werden gesucht</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>Der Alias „music“ wählt nur Wechselspeicher auf der SD-Karte. Verwenden Sie /sdcard/Music für den internen freigegebenen Speicher.</value>
+    <value>Um einen Ordner auf einer SD-Karte zu verwenden, beginnen Sie den Pfad mit [sdcard], etwa [sdcard]/Music, oder mit [sdcard1], [sdcard2] usw., wenn mehrere Karten eingebunden sind. Verwenden Sie /sdcard/Music für den internen freigegebenen Speicher.</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>Ausgeschlossene Pfadmuster (glob-Syntax, eines pro Zeile)</value>

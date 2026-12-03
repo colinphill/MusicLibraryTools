@@ -527,7 +527,7 @@
     <value>正在发现 Android 设备</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>“music”别名仅选择可移动 SD 存储。内部共享存储请使用 /sdcard/Music。</value>
+    <value>要使用 SD 卡上的文件夹，请以 [sdcard] 开头，例如 [sdcard]/Music；挂载了多张卡时，请使用 [sdcard1]、[sdcard2] 等。内部共享存储请使用 /sdcard/Music。</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>排除的路径模式（glob 语法，每行一个）</value>

@@ -527,7 +527,7 @@
     <value>Discovering Android devices</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>The ‘music’ alias selects removable SD storage only. Use /sdcard/Music for internal shared storage.</value>
+    <value>To use a folder on an SD card, start the path with [sdcard], as in [sdcard]/Music, or with [sdcard1], [sdcard2], and so on when several cards are mounted. Use /sdcard/Music for internal shared storage.</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>Excluded path patterns (glob syntax, one per line)</value>

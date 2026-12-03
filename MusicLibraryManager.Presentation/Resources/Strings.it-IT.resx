@@ -527,7 +527,7 @@
     <value>Rilevamento dei dispositivi Android</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>L’alias “music” seleziona solo la memoria rimovibile della scheda SD. Usa /sdcard/Music per la memoria interna condivisa.</value>
+    <value>Per usare una cartella su una scheda SD, inizia il percorso con [sdcard], come in [sdcard]/Music, oppure con [sdcard1], [sdcard2] e così via quando sono montate più schede. Usa /sdcard/Music per la memoria interna condivisa.</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>Modelli di percorso esclusi (sintassi glob, uno per riga)</value>

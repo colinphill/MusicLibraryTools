@@ -527,7 +527,7 @@
     <value>Android 기기 검색 중</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>“music” 별칭은 이동식 SD 저장소만 선택합니다. 내부 공유 저장소에는 /sdcard/Music 경로를 사용하세요.</value>
+    <value>SD 카드의 폴더를 사용하려면 [sdcard]/Music과 같이 경로를 [sdcard]로 시작하세요. 카드가 여러 개 마운트된 경우 [sdcard1], [sdcard2] 등을 사용하세요. 내부 공유 저장소에는 /sdcard/Music 경로를 사용하세요.</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>제외할 경로 패턴 (glob 구문, 한 줄에 하나)</value>

@@ -231,7 +231,7 @@ public sealed class DevicesViewModelTests
         viewModel.DestinationPath = "/sdcard/Phone Music";
         viewModel.SelectedDevice = tablet;
         viewModel.SourcePath = @"D:\Music\Tablet";
-        viewModel.DestinationPath = "music";
+        viewModel.DestinationPath = "[sdcard]/Music";
 
         viewModel.SelectedDevice = phone;
         Assert.Equal(@"C:\Music\Phone", viewModel.SourcePath);
@@ -240,7 +240,7 @@ public sealed class DevicesViewModelTests
 
         viewModel.SelectedDevice = tablet;
         Assert.Equal(@"D:\Music\Tablet", viewModel.SourcePath);
-        Assert.Equal("music", viewModel.DestinationPath);
+        Assert.Equal("[sdcard]/Music", viewModel.DestinationPath);
         Assert.Equal("tablet", viewModel.DeviceSerial);
     }
 
@@ -449,7 +449,7 @@ public sealed class DevicesViewModelTests
         Assert.Equal(@"C:\Model A", reloaded.SourcePath);
         reloaded.SelectedDevice = reloaded.AvailableDevices.Single(device => device.Id == "Model B|same");
         Assert.Equal("", reloaded.SourcePath);
-        Assert.Equal("music", reloaded.DestinationPath);
+        Assert.Equal("", reloaded.DestinationPath);
     }
 
     [Fact]
@@ -492,7 +492,7 @@ public sealed class DevicesViewModelTests
         viewModel.DestinationPath = "/sdcard/A";
         viewModel.DeviceSerial = "manual-b";
         Assert.Equal("", viewModel.SourcePath);
-        Assert.Equal("music", viewModel.DestinationPath);
+        Assert.Equal("", viewModel.DestinationPath);
         viewModel.SourcePath = @"D:\Manual B";
         viewModel.DestinationPath = "/sdcard/B";
 

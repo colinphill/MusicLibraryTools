@@ -515,7 +515,7 @@ public sealed class EditorialReviewManifestTests
             seed.Reviewer);
         Assert.Equal("2026-07-26", seed.Date);
         Assert.Equal(
-            832,
+            831,
             current.Records.Values.Count(record =>
                 record.Disposition.StartsWith(
                     "review-set:v1:",

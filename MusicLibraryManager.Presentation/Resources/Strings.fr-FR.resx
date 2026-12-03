@@ -527,7 +527,7 @@
     <value>Détection des appareils Android</value>
   </data>
   <data name="Devices.DestinationAliasDescription" xml:space="preserve">
-    <value>L’alias « music » sélectionne uniquement le stockage amovible de la carte SD. Utilisez /sdcard/Music pour le stockage interne partagé.</value>
+    <value>Pour utiliser un dossier sur une carte SD, commencez le chemin par [sdcard], par exemple [sdcard]/Music, ou par [sdcard1], [sdcard2], etc. lorsque plusieurs cartes sont montées. Utilisez /sdcard/Music pour le stockage interne partagé.</value>
   </data>
   <data name="Devices.ExclusionGlobs" xml:space="preserve">
     <value>Modèles de chemin exclus (syntaxe glob, un par ligne)</value>

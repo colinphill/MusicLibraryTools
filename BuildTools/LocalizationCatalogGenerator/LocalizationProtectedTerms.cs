@@ -327,7 +327,9 @@ public static class LocalizationProtectedTerms
 
     private static Regex PathPattern { get; } =
         new(
-            @"(?:[A-Za-z]:\\|(?<!\S)/)[^\s\r\n,;)]*",
+            // Absolute Windows/POSIX paths, and Android destinations that start with syncer's
+            // [sdcard] or [sdcardN] removable-volume prefix.
+            @"(?:[A-Za-z]:\\|(?<!\S)/|(?<![\p{L}\p{N}])\[sdcard[0-9]*\])[^\s\r\n,;)]*",
             RegexOptions.CultureInvariant);
 
     private static Regex RelativePathPattern { get; } =
